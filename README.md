@@ -7,7 +7,7 @@ A universal command-line Python utility for creating reusable JSON schema bluepr
 ## Features
 * **Schema Blueprint Builder:** Design custom field lists (`_schema.json`) interactively and reuse them across multiple database files.
 * **Schema-Driven Database Creation:** Generate new JSON databases directly from an existing schema blueprint with automatic `schema_used` tracking and auto-incrementing entry `id` fields.
-* **Empty Field Catch-Up:** Dedicated workflow (`Go Through Empty Field Values`) to quickly locate and fill in missing or blank values across existing records.
+* **Empty Field Catch-Up:** **IN PROGRESS.** Dedicated workflow (`Go Through Empty Field Values`) to quickly locate and fill in missing or blank values across existing records.
 * **Search, View & Edit:** Search entries, inspect entire database or schema files, delete records, or drop into a manual database editor when needed.
 * **Clean Folder Organization:** Separates blueprints and data cleanly into `schemas/` and `databases/` directories.
 

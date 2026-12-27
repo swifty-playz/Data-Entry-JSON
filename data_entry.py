@@ -83,8 +83,6 @@ def home_screen():
 				load_database_and_schema(chosen_file)
 				if active_database_path and active_schema_path:
 					main_action_menu()
-			#else:
-				#input("\nPress [Enter] to go back.")
 		elif choice == '3':
 			create_new_schema()
 		elif choice == '4':
@@ -338,7 +336,7 @@ def main_action_menu():
 		elif choice == '6':
 			edit_entries_manual()
 		elif choice == '7':
-			print("Changing Active File/Schema")
+			change_active_file()
 		elif choice == '8':
 			print("Deleting Schema")
 		elif choice == '9':
@@ -457,6 +455,38 @@ def add_entry():
 		input("\nPress [Enter] to continue.")
 
 	return
+	
+
+def change_active_file():
+	global active_database_path
+	global active_schema_path
+	global active_schema
+	global active_database
+	
+	print("\n--- Change Active File/Schema ---\n")
+	
+	print("Switch DATABASE or SCHEMA file?")
+	choice = input("[1] DATABASE	[2] SCHEMA	[Q] Quit: ").lower().strip()
+	
+	if choice == "q":
+		return
+	
+	if choice == "1":
+		chosen_file = select_file(DATABASE_FOLDER, "database")
+		if chosen_file:
+			load_database_and_schema(chosen_file)
+			if active_database_path and active_schema_path:
+				return	
+	elif choice == "2":
+		chosen_file = select_file(SCHEMA_FOLDER, "schema")
+		if chosen_file:
+			active_schema_path = chosen_file
+			active_schema = os.path.basename(active_schema_path)
+			active_database_path = None
+			active_database = "None"
+			return
+	else:
+		input("\nInvalid option entered. Press [Enter] to go back.")
 	
 	
 def add_schema_field():

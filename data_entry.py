@@ -348,7 +348,7 @@ def main_action_menu():
 			if not active_database_path:
 				return
 		elif choice == '10':
-			print("Going through empty field values...")
+			find_empty_values()
 		elif choice == 'B' or choice == 'b':
 			return
 		else:
@@ -557,6 +557,81 @@ def delete_database_file():
 		print("\nCancelled deletion.")
 	else:
 		input("\nInvalid option entered. Press [Enter] to go back.")
+		
+
+def find_empty_values():
+	# Go through each field (and the field of its fields)
+	# Check if current key has no value
+	# If so, ask user for input
+	# Else, continue to next one
+	# Continue till end of database
+	
+	with open(active_database_path, "r", encoding="utf-8") as f:
+		db_data = json.load(f)
+
+	modified = False
+	
+	# Startt the recursive check on the top-level data
+	# (Pass modified status back up so we know whether to save)
+	if isinstance(db_data, dict):
+		modified = check_dict(db_data)
+	elif isinstance(db_data, list):
+		modified = check_list(db_data)
+		
+	# Save changes to the file only if something actually changed
+	if modified == True:
+		with open(active_database_path, "w", encoding="utf-8") as f:
+			json.dump(db_data, f, indent=4)
+		print("Database updated!")
+	else:
+		print("\nNo changes made.")
+def check_dict(current_dict):
+	changed = False
+	
+	for key, value in current_dict.items():
+		if isinstance(value, dict):
+			if check_dict(value) == True:
+				changed = True
+		elif isinstance(value, list):
+			if check_list(value) == True:
+				changed = True
+		elif value == "" or value == None:
+			print("\nFound empty value. Here is the context: ")
+			
+			for k, v in current_dict.items():
+				if not isinstance(v, (dict, list)):
+					print(f"{k}: {v}")
+			
+			choice = input(f"\nKey '{key}' is empty. Add a value? (y/n): ").strip().lower()
+			if choice == "y":
+				new_val = input("Enter new value: ")
+				current_dict[key] = new_val	# Mutates the dict in place
+				changed = True
+			else:
+				print("No change. Continuing...")
+	
+	return changed
+def check_list(current_list):
+	changed = False
+	
+	for index, item in enumerate(current_list):
+		if isinstance(item, dict):
+			if check_dict(item) == True:
+				changed = True
+		elif isinstance(item, list):
+			if check_list(item) == True:
+				changed = True
+		elif item == "" or item == None:
+			choice = input(f"\nList item at index {index} is empty. Add a value? (y/n): ").strip().lower()
+			if choice == "y":
+				new_val = input("Enter new value: ")
+				current_list[index] = new_val	# Mutates the list in place
+				changed = True
+			else:
+				print("No change. Continuing...")
+	
+	return changed
+			
 
 	
 def add_schema_field():

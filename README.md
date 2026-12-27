@@ -28,9 +28,9 @@ A universal command-line Python utility for creating reusable JSON schema bluepr
 4. **View Entire Database** — Display all stored entries in the terminal.
 5. **View Schema** — Inspect the fields of the currently active schema.
 6. **Drop to Manual Database Editor** — Edit specific fields or records directly.
-7. **Change Active File/Schema** — Switch to a different schema or database file without restarting.
-8. **Delete Schema** — Remove an unused schema file.
-9. **Delete Database** — Remove a database file.
+7. **Change Active File/Schema** — **IN PROGRESS.** Switch to a different schema or database file without restarting.
+8. **Delete Schema** — **IN PROGRESS.** Remove an unused schema file.
+9. **Delete Database** — **IN PROGRESS.** Remove a database file.
 10. **Go Through Empty Field Values** — **IN PROGRESS.** Step through incomplete records and fill in blank fields.
 
 ---

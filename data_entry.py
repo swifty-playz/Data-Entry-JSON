@@ -341,11 +341,12 @@ def main_action_menu():
 			change_active_file()
 		elif choice == '8':
 			delete_schema_file()
-			
 			if not active_schema_path:
 				return
 		elif choice == '9':
-			print("Deleting Database")
+			delete_database_file()
+			if not active_database_path:
+				return
 		elif choice == '10':
 			print("Going through empty field values...")
 		elif choice == 'B' or choice == 'b':
@@ -507,16 +508,50 @@ def delete_schema_file():
 	if choice == "y":
 		if active_schema_path and os.path.exists(active_schema_path):
 			os.remove(active_schema_path)
-			print(f"Deleted {active_schema}.")
+			print(f"\nDeleted {os.path.basename(active_schema_path)}.")
 			
 			# Reset the global tracking variables
 			active_schema_path = None
 			active_schema = "None"
 			active_database_path = None
 			active_database = "None"
+			
+			input("\nPress [Enter] to return.")
 			return
 		else:
 			print("Schema file not found.")
+			return
+	elif choice == "n":
+		print("\nCancelled deletion.")
+	else:
+		input("\nInvalid option entered. Press [Enter] to go back.")
+
+
+def delete_database_file():
+	global active_database_path
+	global active_schema_path
+	global active_schema
+	global active_database
+	
+	print("\n--- Deleting Database File ---\n")
+	
+	choice = input(f"Are you positive you wish to delete {os.path.basename(active_database_path)}? (y/n): ").lower().strip()
+
+	if choice == "y":
+		if active_database_path and os.path.exists(active_database_path):
+			os.remove(active_database_path)
+			print(f"\nDeleted {active_database}.")
+			
+			# Reset the global tracking variables
+			active_schema_path = None
+			active_schema = "None"
+			active_database_path = None
+			active_database = "None"
+			
+			input("\nPress [Enter] to return.")
+			return
+		else:
+			print("Database file not found.")
 			return
 	elif choice == "n":
 		print("\nCancelled deletion.")

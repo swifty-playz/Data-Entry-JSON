@@ -151,6 +151,8 @@ def load_database_and_schema(chosen_db_path):
 			print(f"\n[Warning] This database requires '{schema_name}', but that schema file is missing.")
 			active_schema_path = None
 			active_schema = "None"
+			
+			input("Press [Enter] to go back.")
 	except Exception as e:
 		print(f"Error loading file data: {e}")
 
@@ -338,7 +340,10 @@ def main_action_menu():
 		elif choice == '7':
 			change_active_file()
 		elif choice == '8':
-			print("Deleting Schema")
+			delete_schema_file()
+			
+			if not active_schema_path:
+				return
 		elif choice == '9':
 			print("Deleting Database")
 		elif choice == '10':
@@ -488,6 +493,36 @@ def change_active_file():
 	else:
 		input("\nInvalid option entered. Press [Enter] to go back.")
 	
+	
+def delete_schema_file():
+	global active_database_path
+	global active_schema_path
+	global active_schema
+	global active_database
+	
+	print("\n--- Deleting Schema File ---\n")
+	
+	choice = input(f"Are you positive you wish to delete {os.path.basename(active_schema_path)}? (y/n): ").lower().strip()
+
+	if choice == "y":
+		if active_schema_path and os.path.exists(active_schema_path):
+			os.remove(active_schema_path)
+			print(f"Deleted {active_schema}.")
+			
+			# Reset the global tracking variables
+			active_schema_path = None
+			active_schema = "None"
+			active_database_path = None
+			active_database = "None"
+			return
+		else:
+			print("Schema file not found.")
+			return
+	elif choice == "n":
+		print("\nCancelled deletion.")
+	else:
+		input("\nInvalid option entered. Press [Enter] to go back.")
+
 	
 def add_schema_field():
 	# Ask for a field name
